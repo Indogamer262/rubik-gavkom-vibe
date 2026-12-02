@@ -5,22 +5,91 @@
 -->
 
 <!DOCTYPE html>
-<html>
+<html lang="id">
 
 <head>
-    <title>Rubik 3D</title>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <style>
-        body {
-            margin: 0;
-            overflow: hidden;
-        }
-    </style>
+    <title>Mini Open World — Rubik 3D &amp; HP Victus</title>
+    <link rel="stylesheet" href="/src/style.css">
 </head>
 
 <body>
-    <script src="index.js" type="module"></script>
+    <div id="crosshair"></div>
+    <div id="prompt-pill" class="hidden"></div>
+
+    <div id="hud-status">
+        <div class="status-row">
+            <span class="status-label">Lokasi</span>
+            <span class="status-val" id="hud-location">Dalam Ruangan</span>
+        </div>
+        <div class="status-row">
+            <span class="status-label">Rubik</span>
+            <span class="status-val accent" id="hud-rubik-state">Di Meja Kerja</span>
+        </div>
+        <div class="status-row">
+            <span class="status-label">Stopwatch</span>
+            <span class="status-val" id="hud-stopwatch">00:00.00</span>
+        </div>
+        <div class="status-row">
+            <span class="status-label">Lampu Atap</span>
+            <span class="status-val good" id="hud-light">MENYALA</span>
+        </div>
+    </div>
+
+    <div id="loading-badge">Memuat aset 3D...</div>
+    <div id="toast"></div>
+
+    <div id="held-bar" class="hidden">
+        <b>Rubik di tangan:</b> [R] Mainkan Rubik &nbsp;•&nbsp; [Q] Lempar &nbsp;•&nbsp; [E] Letakkan di permukaan
+    </div>
+
+    <div id="rubik-panel" class="hidden">
+        <div class="rubik-hint">
+            <b>Mode Bermain Rubik:</b> Drag stiker (Klik Kiri) untuk memutar sisi • Drag Kanan / latar untuk memutar sudut pandang • Keyboard: <b>U D L R F B</b> (+Shift balik) • <b>Tab / Esc</b> keluar
+        </div>
+        <div class="rubik-btn-row" id="rubik-move-buttons">
+            <button class="rubik-btn" data-move="U">U</button>
+            <button class="rubik-btn" data-move="U'">U'</button>
+            <button class="rubik-btn" data-move="D">D</button>
+            <button class="rubik-btn" data-move="D'">D'</button>
+            <button class="rubik-btn" data-move="L">L</button>
+            <button class="rubik-btn" data-move="L'">L'</button>
+            <button class="rubik-btn" data-move="R">R</button>
+            <button class="rubik-btn" data-move="R'">R'</button>
+            <button class="rubik-btn" data-move="F">F</button>
+            <button class="rubik-btn" data-move="F'">F'</button>
+            <button class="rubik-btn" data-move="B">B</button>
+            <button class="rubik-btn" data-move="B'">B'</button>
+        </div>
+        <div class="rubik-btn-row">
+            <button class="rubik-btn primary" id="btn-scramble">Acak (X)</button>
+            <button class="rubik-btn" id="btn-reset-rubik">Reset Rubik</button>
+            <button class="rubik-btn" id="btn-reset-timer">Reset Stopwatch (C)</button>
+            <button class="rubik-btn warn" id="btn-throw-from-play">Lempar (Q)</button>
+            <button class="rubik-btn primary" id="btn-exit-play">Selesai Main (Tab)</button>
+        </div>
+    </div>
+
+    <div id="menu-overlay">
+        <div class="menu-card">
+            <h1>Mini Open World — Rubik &amp; HP Victus</h1>
+            <p class="menu-sub">
+                Mulai di dalam ruangan: mainkan, ambil, letakkan, atau lempar Rubik's Cube, pantau stopwatch di laptop HP Victus, atur saklar lampu atap, lalu buka pintu untuk berjalan-jalan di area luar.
+            </p>
+            <div class="controls-grid">
+                <span class="keycap">W A S D</span><span>Jalan (tahan <b>Shift</b> untuk lari, <b>Spasi</b> lompat)</span>
+                <span class="keycap">Mouse</span><span>Lihat sekeliling</span>
+                <span class="keycap">E / Klik</span><span>Interaksi (Ambil/Letakkan Rubik, Saklar, Pintu, Stopwatch)</span>
+                <span class="keycap">R</span><span>Masuk Mode Bermain Rubik (putar sisi Rubik beneran)</span>
+                <span class="keycap">Q</span><span>Lempar Rubik yang sedang dipegang</span>
+                <span class="keycap">C / X</span><span>Reset Stopwatch / Acak Rubik</span>
+            </div>
+            <button id="start-btn">Klik untuk Mulai Bermain</button>
+        </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
 </body>
 
 </html>
